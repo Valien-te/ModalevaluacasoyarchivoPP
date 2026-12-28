@@ -1,0 +1,47 @@
+{
+  "version": "2.0.0",
+  "generatedAt": "2026-12-28T14:11:23.047Z",
+  "architecture": "layer",
+  "world": "crm",
+  "registry": {
+    "package": "@lexycl/registry",
+    "cdn": "https://cdn.jsdelivr.net/npm/@lexycl/registry"
+  },
+  "componentImportPattern": "@/components/base/{Component}",
+  "paths": {
+    "components": "src/components/base",
+    "hooks": "src/hooks",
+    "services": "src/services",
+    "lib": "src/lib",
+    "views": "src/views",
+    "app": "src/views"
+  },
+  "prototype": {
+    "dataContractVersion": "1",
+    "dataContractPath": "src/prototype/data-contract/prototype-data-contract.ts",
+    "runtimeVersion": "1",
+    "mockStorePath": "src/prototype/mock-store/mock-store.ts",
+    "fixturesPath": "src/prototype/mock-store/fixtures.ts",
+    "portsPath": "src/prototype/ports/index.ts",
+    "designerPanelVersion": "1",
+    "designerPanelPath": "src/prototype/designer-panel/PrototypeDesignerPanel.tsx",
+    "designerActivityStorePath": "src/prototype/designer-panel/designer-activity.ts"
+  },
+  "installed": {
+    "dialog": "0.13.1",
+    "alert-dialog": "0.13.1",
+    "button": "0.13.1",
+    "badge": "0.13.1",
+    "card": "0.13.1",
+    "progress": "0.13.1",
+    "accordion": "0.13.1",
+    "radio-group": "0.13.1",
+    "label": "0.13.1",
+    "status-dot": "0.13.1",
+    "select": "0.13.1",
+    "spinner": "0.13.1",
+    "avatar": "0.13.1",
+    "separator": "0.13.1",
+    "tooltip": "0.13.1"
+  }
+}
