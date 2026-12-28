@@ -180,6 +180,11 @@ export function ResolucionCasoModal({
           "flex max-h-[calc(100dvh-32px)] w-[calc(100%-32px)] flex-col gap-0 overflow-hidden p-0 max-md:max-h-[100dvh] max-md:w-full max-md:rounded-none",
           terminado ? "max-w-lg" : "max-w-275",
         )}
+        // El foco inicial va al título: en un botón marcaría "Cancelar" o abriría el tooltip de copiar.
+        onOpenAutoFocus={(event) => {
+          event.preventDefault();
+          headingRef.current?.focus();
+        }}
         onInteractOutside={(event) => event.preventDefault()}
         onEscapeKeyDown={(event) => {
           if (mutation.isPending) event.preventDefault();
