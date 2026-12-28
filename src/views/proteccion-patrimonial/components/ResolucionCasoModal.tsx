@@ -16,7 +16,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/base/RadioGroup";
 import { Spinner } from "@/components/base/Spinner";
 import { cn } from "@/lib/utils/cn";
 
-import type { AlcancePP, DecisionPP, VariantePP } from "../pp.types";
+import type { AlcancePP, CapiPP, DecisionPP, VariantePP } from "../pp.types";
 import { MAX_EXTENSIONES } from "../pp-etapa";
 import { calcularNuevaFecha, ejecutarDecisiones, loadCaso } from "../pp-service";
 import { ConfirmacionDecisiones } from "./ConfirmacionDecisiones";
@@ -30,6 +30,8 @@ const TITULO_GRUPO =
 
 interface ResolucionCasoModalProps {
   variant: VariantePP;
+  /** Destinatario de la tarea de evaluar; en archivar siempre es Capi Ops. */
+  capi?: CapiPP;
   casoId?: string;
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -44,6 +46,7 @@ type FormularioResolucion = {
 
 export function ResolucionCasoModal({
   variant,
+  capi = "Capi CX",
   casoId,
   open,
   onOpenChange,
@@ -201,7 +204,7 @@ export function ResolucionCasoModal({
             {editando && (
               <span className="type-supporting font-normal text-muted-foreground">
                 {" · "}
-                {variant === "archivar" ? "Capi Ops" : "Capi CX"}
+                {variant === "archivar" ? "Capi Ops" : capi}
               </span>
             )}
           </DialogTitle>

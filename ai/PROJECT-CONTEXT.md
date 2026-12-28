@@ -31,7 +31,8 @@ Solo las vigentes (consolidadas el 2026-12-28). Si una cambia, reemplaza su lín
 
 **Modal**
 - Ancho aproximado de 1.100 px, encabezado y pie fijos, cuerpo con scroll; en móvil se apila.
-- Cuerpo gris suave, cards blancas con elevación. Título seguido de «· Capi CX» o «· Capi Ops».
+- Cuerpo gris suave, cards blancas con elevación. Título seguido de «· Capi CX» o «· Capi Ops» según quién recibió la tarea (Evaluar puede llegar a ambos; Archivar, solo a Capi Ops).
+- La página de inicio es solo de demostración (no se monta): una card por modal.
 - Ambas variantes tienen card de instrucciones con texto propio.
 
 **Cliente**

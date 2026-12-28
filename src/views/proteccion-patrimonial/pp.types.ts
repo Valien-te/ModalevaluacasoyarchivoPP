@@ -1,4 +1,6 @@
 export type VariantePP = "evaluar" | "archivar";
+/** Quién recibió la tarea. Evaluar puede llegar a cualquiera; archivar, solo a Capi Ops. */
+export type CapiPP = "Capi CX" | "Capi Ops";
 export type DecisionPP = "extender" | "archivar";
 export type AlcancePP = "gestiones" | "caso";
 export type CasoPP = {

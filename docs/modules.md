@@ -15,6 +15,8 @@ La usa el equipo CRM cuando vence el plazo de entrega de antecedentes.
 | `evaluar`  | Capi CX  | Extender plazo o archivar |
 | `archivar` | Capi Ops | Solo archivar             |
 
+La modal recibe el destinatario en la prop `capi` y lo muestra en el título; las acciones no cambian según quién sea.
+
 ### Flujo
 
 1. **Editar:** instrucciones, datos del cliente, alcance (por gestión o caso completo) y gestiones.

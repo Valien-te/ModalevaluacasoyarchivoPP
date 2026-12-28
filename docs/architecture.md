@@ -74,6 +74,7 @@ pnpm build             # genera dist/
 - Implementar los adapters en `src/prototype/ports/production.ts`.
 - Trasladar al backend las reglas de `ports/pp-batch.ts`.
 - Conectar la cola de comunicaciones; el prototipo solo las marca como encoladas.
+- Entregar a la modal quién recibió la tarea (prop `capi`).
 - Definir permisos de Capi CX y Capi Ops; hoy la variante solo cambia la pantalla.
 
 **Datos y reglas por confirmar**
