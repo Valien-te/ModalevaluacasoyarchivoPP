@@ -121,7 +121,11 @@ export function procesarDecisionesPp(
         estado: "enCola",
       });
     }
-    if (alcance === "caso") casoActual.estado = "archivado";
+    // Sin gestiones activas el caso (caja madre) se archiva, también si se archivaron una a una.
+    const quedanActivas = draft.entities.gestion.some(
+      (record) => record.casoId === casoId && record.activa === true,
+    );
+    if (!quedanActivas) casoActual.estado = "archivado";
     casoActual.tareaEstado = "ejecutada";
     casoActual.ejecutadoEn = instante.toISOString();
     casoActual.ejecucionKey = ejecucionKey;

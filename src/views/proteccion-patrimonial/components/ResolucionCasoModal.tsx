@@ -149,6 +149,34 @@ export function ResolucionCasoModal({
     cambiarPaso("editar");
   }
 
+  // Archivar una a una todas las gestiones activas es archivar el caso. No aplica si alguna
+  // continúa su flujo.
+  function archivaTodas(elegidas: Record<string, DecisionPP>) {
+    const activas = gestiones.filter((gestion) => gestion.activa);
+    return activas.length > 0 && activas.every((gestion) => elegidas[gestion.id] === "archivar");
+  }
+
+  function decidir(gestionId: string, decision: DecisionPP) {
+    setFormulario((previous) => {
+      const elegidas = { ...previous.decisiones, [gestionId]: decision };
+      return archivaTodas(elegidas)
+        ? { ...previous, decisiones: elegidas, alcance: "caso", otrasAbiertas: true }
+        : { ...previous, decisiones: elegidas };
+    });
+  }
+
+  function cambiarAlcance(next: AlcancePP) {
+    setFormulario((previous) => ({
+      ...previous,
+      alcance: next,
+      // Volver a resolver por gestión tras el cambio automático parte sin decisiones.
+      decisiones:
+        next === "gestiones" && archivaTodas(previous.decisiones) ? {} : previous.decisiones,
+      // Al archivar todo, lo que antes continuaba debe quedar a la vista.
+      otrasAbiertas: next === "caso" || previous.otrasAbiertas,
+    }));
+  }
+
   function tarjetaGestion(gestion: (typeof gestiones)[number]) {
     return (
       <GestionCard
@@ -164,12 +192,7 @@ export function ResolucionCasoModal({
           variant === "archivar" || gestion.extensionNumero >= MAX_EXTENSIONES[destinatario]
         }
         nuevaFecha={nuevaFecha}
-        onDecision={(decision) =>
-          setFormulario((previous) => ({
-            ...previous,
-            decisiones: { ...previous.decisiones, [gestion.id]: decision },
-          }))
-        }
+        onDecision={(decision) => decidir(gestion.id, decision)}
       />
     );
   }
@@ -286,14 +309,7 @@ export function ResolucionCasoModal({
                   <legend className="mb-3 type-section-title">Alcance de la decisión</legend>
                   <RadioGroup
                     value={alcance}
-                    onValueChange={(value) =>
-                      setFormulario((previous) => ({
-                        ...previous,
-                        alcance: value as AlcancePP,
-                        // Al archivar todo, lo que antes continuaba debe quedar a la vista.
-                        otrasAbiertas: value === "caso" || previous.otrasAbiertas,
-                      }))
-                    }
+                    onValueChange={(value) => cambiarAlcance(value as AlcancePP)}
                     className="flex flex-wrap gap-x-6 gap-y-3"
                   >
                     <div className="flex min-h-11 items-center gap-2 md:min-h-8">
@@ -327,6 +343,8 @@ export function ResolucionCasoModal({
                         Se archivarán todas las gestiones activas ({afectadas.length})
                       </h3>
                       <p className="mt-1 type-supporting">
+                        {archivaTodas(decisiones) &&
+                          "Elegiste archivar todas las gestiones activas. "}
                         Se cancelarán sus tareas y plazos pendientes.
                         {avanzadas.length > 0 &&
                           ` Incluye ${avanzadas.length} ${avanzadas.length === 1 ? "gestión que ya avanzó" : "gestiones que ya avanzaron"} más allá de la recopilación de antecedentes.`}

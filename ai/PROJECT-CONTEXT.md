@@ -49,6 +49,8 @@ Solo las vigentes (consolidadas el 2026-12-28). Si una cambia, reemplaza su lín
 - «Otros antecedentes» (un solo desplegable entre documentos y decisión) muestra dos columnas sin fondo ni borde, como los documentos: Notas de la gestión (sin fecha) y box key de Streak en un campo monoespaciado con botón copiar (etiqueta dentro del campo) | Contactos por WhatsApp (tipo y día). Sin desplegables internos.
 - Decisión: dos mitades a todo el ancho (Extender plazo | Archivar gestión), sin título ni preselección; debajo, la consecuencia.
 
+- Extensiones: Capi CX solo 1.ª y 2.ª; Capi Ops hasta la extraordinaria. Si se archivan todas las gestiones activas, pasa solo a «Archivar caso completo».
+
 **Confirmación y resultado**
 - La confirmación agrupa por acción e incluye las gestiones sin cambios.
 - Tarea ejecutada: modal pequeña, mensaje central («Las decisiones quedaron registradas y se notificarán a [nombre]») y resumen plegado.

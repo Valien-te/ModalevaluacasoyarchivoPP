@@ -30,6 +30,8 @@ La modal recibe el destinatario en la prop `capi` y lo muestra en el título; la
 - Capi CX puede conceder la 1.ª y la 2.ª extensión; Capi Ops, además la extraordinaria. Al llegar al tope de quien ejecuta, la gestión solo puede archivarse.
 - Extender suma 10 días hábiles desde la ejecución.
 - Archivar cancela las tareas y los plazos de la gestión. No es una baja comercial.
+- Si se marcan para archivo todas las gestiones activas, el alcance cambia solo a «Archivar caso completo»; no ocurre si alguna continúa su flujo.
+- Cuando no queda ninguna gestión activa, el caso se archiva.
 - Archivar el caso completo incluye las gestiones que ya avanzaron de etapa, y se advierte.
 - El lote se aplica completo o no se aplica; si el caso cambió desde que se abrió, se rechaza.
 

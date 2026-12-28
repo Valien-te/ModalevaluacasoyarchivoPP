@@ -205,3 +205,25 @@ test("Capi CX no concede la extraordinaria; Capi Ops sí, y nadie pasa de ella",
     /agotó sus extensiones/,
   );
 });
+
+test("sin gestiones activas el caso se archiva aunque se decida una a una", () => {
+  const store = createStore();
+  store.transact((draft) => {
+    for (const gestion of draft.entities.gestion) {
+      if (gestion.casoId === "casoArchivar" && !gestion.requiereDecision) gestion.activa = false;
+    }
+  });
+  procesarDecisionesPp(
+    store,
+    {
+      casoId: "casoArchivar",
+      alcance: "gestiones",
+      capi: "Capi Ops",
+      version: 1,
+      decisiones: { gestionArchivar1: "archivar", gestionArchivar2: "archivar" },
+    },
+    instante,
+  );
+  const caso = store.getSnapshot().entities.caso.find((record) => record.id === "casoArchivar");
+  assert.equal(caso?.estado, "archivado");
+});
