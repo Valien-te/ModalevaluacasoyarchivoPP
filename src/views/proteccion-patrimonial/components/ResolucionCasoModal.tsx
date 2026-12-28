@@ -58,6 +58,7 @@ export function ResolucionCasoModal({
     enabled: open,
     staleTime: 0,
   });
+  const destinatario: CapiPP = variant === "archivar" ? "Capi Ops" : capi;
   const [formulario, setFormulario] = useState<FormularioResolucion>({
     alcance: "gestiones",
     decisiones: {},
@@ -130,6 +131,7 @@ export function ResolucionCasoModal({
     mutation.mutate({
       casoId: datos.caso.id,
       alcance,
+      capi: destinatario,
       decisiones: alcance === "caso" ? {} : decisiones,
       version: datos.caso.version,
     });
@@ -158,7 +160,9 @@ export function ResolucionCasoModal({
         contactos={datos?.contactos.filter((contacto) => contacto.gestionId === gestion.id) ?? []}
         decision={decisiones[gestion.id]}
         archivoCompleto={alcance === "caso"}
-        soloArchivo={variant === "archivar" || gestion.extensionNumero >= MAX_EXTENSIONES}
+        soloArchivo={
+          variant === "archivar" || gestion.extensionNumero >= MAX_EXTENSIONES[destinatario]
+        }
         nuevaFecha={nuevaFecha}
         onDecision={(decision) =>
           setFormulario((previous) => ({
@@ -204,7 +208,7 @@ export function ResolucionCasoModal({
             {editando && (
               <span className="type-supporting font-normal text-muted-foreground">
                 {" · "}
-                {variant === "archivar" ? "Capi Ops" : capi}
+                {destinatario}
               </span>
             )}
           </DialogTitle>

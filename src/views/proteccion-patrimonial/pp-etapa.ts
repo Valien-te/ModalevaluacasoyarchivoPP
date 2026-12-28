@@ -1,3 +1,5 @@
+import type { CapiPP } from "./pp.types";
+
 /**
  * Color del texto por etapa operacional de una gestión. El color identifica la etapa, no la
  * urgencia; el nombre siempre va escrito. Se evalúa en orden: los cierres primero.
@@ -29,5 +31,11 @@ export const FASES_PLAZO = [
   "Extraordinaria",
 ] as const;
 
-/** Con la extraordinaria usada, la gestión solo puede archivarse. */
-export const MAX_EXTENSIONES = FASES_PLAZO.length - 1;
+/**
+ * Extensión más alta que puede alcanzar cada Capi: CX concede la 1.ª y la 2.ª; Capi Ops además la
+ * extraordinaria. Al llegar al tope, la gestión solo puede archivarse.
+ */
+export const MAX_EXTENSIONES: Record<CapiPP, number> = {
+  "Capi CX": FASES_PLAZO.length - 2,
+  "Capi Ops": FASES_PLAZO.length - 1,
+};

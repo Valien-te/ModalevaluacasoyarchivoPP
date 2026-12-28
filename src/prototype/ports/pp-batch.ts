@@ -8,6 +8,7 @@ const batchSchema = z
   .object({
     casoId: z.string().min(1),
     alcance: z.enum(["gestiones", "caso"]),
+    capi: z.enum(["Capi CX", "Capi Ops"]),
     decisiones: z.record(z.string(), z.enum(["extender", "archivar"])),
     version: z.number().int().positive(),
   })
@@ -22,7 +23,7 @@ export function procesarDecisionesPp(
   const result = batchSchema.safeParse(payload);
   if (!result.success)
     throw new Error("Las decisiones no son válidas. Revisa las gestiones e inténtalo nuevamente.");
-  const { casoId, alcance, decisiones, version } = result.data;
+  const { casoId, alcance, capi, decisiones, version } = result.data;
   const ejecucionKey = JSON.stringify({
     alcance,
     decisiones: Object.fromEntries(
@@ -64,7 +65,7 @@ export function procesarDecisionesPp(
       if (!decision) throw new Error("Todavía hay gestiones sin decisión.");
       if (
         decision === "extender" &&
-        (caso.variant === "archivar" || Number(gestion.extensionNumero) >= MAX_EXTENSIONES)
+        (caso.variant === "archivar" || Number(gestion.extensionNumero) >= MAX_EXTENSIONES[capi])
       )
         throw new Error("Esta gestión agotó sus extensiones y solo puede archivarse.");
     }

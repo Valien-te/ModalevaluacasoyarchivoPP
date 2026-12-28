@@ -11,6 +11,7 @@ const instante = new Date("2027-01-05T02:00:00Z");
 const mixed = {
   casoId: "casoEvaluar",
   alcance: "gestiones",
+  capi: "Capi CX",
   version: 1,
   decisiones: { gestionEvaluar1: "extender", gestionEvaluar2: "archivar" },
 };
@@ -102,7 +103,7 @@ test("archivo de caso incluye gestiones avanzadas y cancela tareas y plazos", ()
   const store = createStore();
   procesarDecisionesPp(
     store,
-    { casoId: "casoEvaluar", alcance: "caso", decisiones: {}, version: 1 },
+    { casoId: "casoEvaluar", alcance: "caso", capi: "Capi CX", decisiones: {}, version: 1 },
     instante,
   );
   const { entities } = store.getSnapshot();
@@ -138,6 +139,7 @@ test("variante de extensiones agotadas rechaza extender de forma atómica", () =
         {
           casoId: "casoArchivar",
           alcance: "gestiones",
+          capi: "Capi Ops",
           version: 1,
           decisiones: { gestionArchivar1: "extender", gestionArchivar2: "archivar" },
         },
@@ -161,6 +163,7 @@ test("archivo individual con extensiones agotadas conserva las gestiones que sig
     {
       casoId: "casoArchivar",
       alcance: "gestiones",
+      capi: "Capi Ops",
       version: 1,
       decisiones: { gestionArchivar1: "archivar", gestionArchivar2: "archivar" },
     },
@@ -183,4 +186,22 @@ test("archivo individual con extensiones agotadas conserva las gestiones que sig
     "pendiente",
   );
   assert.equal(entities.comunicacion.length, 2);
+});
+
+test("Capi CX no concede la extraordinaria; Capi Ops sí, y nadie pasa de ella", () => {
+  const con = (extensionNumero: number) => {
+    const store = createStore();
+    store.transact((draft) => {
+      for (const gestion of draft.entities.gestion) {
+        if (gestion.casoId === "casoEvaluar") gestion.extensionNumero = extensionNumero;
+      }
+    });
+    return store;
+  };
+  assert.throws(() => procesarDecisionesPp(con(2), mixed, instante), /agotó sus extensiones/);
+  assert.doesNotThrow(() => procesarDecisionesPp(con(2), { ...mixed, capi: "Capi Ops" }, instante));
+  assert.throws(
+    () => procesarDecisionesPp(con(3), { ...mixed, capi: "Capi Ops" }, instante),
+    /agotó sus extensiones/,
+  );
 });

@@ -67,6 +67,8 @@ export type DatosCasoPP = {
 export type EjecutarDecisionesPP = {
   casoId: string;
   alcance: AlcancePP;
+  /** Quién ejecuta: define hasta qué extensión puede conceder. */
+  capi: CapiPP;
   decisiones: Record<string, DecisionPP>;
   /** Versión del caso que se revisó; si cambió, el lote se rechaza. */
   version: number;

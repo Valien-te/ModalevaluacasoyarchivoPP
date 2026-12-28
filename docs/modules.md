@@ -27,7 +27,7 @@ La modal recibe el destinatario en la prop `capi` y lo muestra en el título; la
 
 - Ninguna decisión viene preseleccionada y elegir no ejecuta nada; solo confirmar.
 - No se puede avanzar con gestiones pendientes de decisión.
-- Una gestión en su fase extraordinaria (`extensionNumero` 3) solo puede archivarse.
+- Capi CX puede conceder la 1.ª y la 2.ª extensión; Capi Ops, además la extraordinaria. Al llegar al tope de quien ejecuta, la gestión solo puede archivarse.
 - Extender suma 10 días hábiles desde la ejecución.
 - Archivar cancela las tareas y los plazos de la gestión. No es una baja comercial.
 - Archivar el caso completo incluye las gestiones que ya avanzaron de etapa, y se advierte.
